@@ -1,0 +1,125 @@
+{
+ "model_sha256": "7cb6809b60de3e03ba08b6421c154223fc14d9055f7a033f1cdec472bb9f6b03",
+ "known_titles": 38029,
+ "test_titles": 6774,
+ "methods": {
+  "official description, shared words": {
+   "first": 0.22232063773250665,
+   "top3": 0.3562149394744612,
+   "top5": 0.40714496604664896,
+   "first_one_listed_job": 0.20578683200472395,
+   "first_broad_group": 0.5069382934750517
+  },
+  "copy the most similar title, by words": {
+   "first": 0.3618246235606732,
+   "top3": 0.5890168290522586,
+   "top5": 0.6830528491290228,
+   "first_one_listed_job": 0.3303808680248007,
+   "first_broad_group": 0.6443755535872453
+  },
+  "copy the most similar title, by parts of words": {
+   "first": 0.37452022438736343,
+   "top3": 0.6023029229406555,
+   "top5": 0.7031296132270446,
+   "first_one_listed_job": 0.34278122232063774,
+   "first_broad_group": 0.6554472984942427
+  },
+  "50 most similar titles vote": {
+   "first": 0.46235606731620904,
+   "top3": 0.6919102450546206,
+   "top5": 0.7700029524653086,
+   "first_one_listed_job": 0.42072630646589904,
+   "first_broad_group": 0.7071154413935636
+  },
+  "jobcode": {
+   "first": 0.5897549453793918,
+   "top3": 0.7753173900206672,
+   "top5": 0.8355476823147328,
+   "first_one_listed_job": 0.5392677886034839,
+   "first_broad_group": 0.8010038382049011
+  }
+ },
+ "as_the_tool_runs": {
+  "first": 0.5897549453793918,
+  "top5": 0.8355476823147328,
+  "titles_changed_by_tidying": 0
+ },
+ "verdicts": {
+  "likely": {
+   "titles": 2385,
+   "first": 0.8457023060796646,
+   "top5": 0.949685534591195
+  },
+  "choose from the list": {
+   "titles": 3475,
+   "first": 0.49985611510791367,
+   "top5": 0.8316546762589928
+  },
+  "a person should look": {
+   "titles": 914,
+   "first": 0.2636761487964989,
+   "top5": 0.5525164113785558
+  }
+ },
+ "calibration": [
+  {
+   "said": 0.3801343343007738,
+   "was": 0.5103244837758112
+  },
+  {
+   "said": 0.602120399130316,
+   "was": 0.668141592920354
+  },
+  {
+   "said": 0.7248081802493538,
+   "was": 0.7477876106194691
+  },
+  {
+   "said": 0.8137228538190869,
+   "was": 0.8141592920353983
+  },
+  {
+   "said": 0.8777525564913599,
+   "was": 0.8877400295420975
+  },
+  {
+   "said": 0.9229397675508435,
+   "was": 0.8892171344165436
+  },
+  {
+   "said": 0.9549738549635274,
+   "was": 0.9261447562776958
+  },
+  {
+   "said": 0.9758594405671074,
+   "was": 0.9512555391432792
+  },
+  {
+   "said": 0.9899357342211278,
+   "was": 0.9748892171344166
+  },
+  {
+   "said": 0.9981912856787982,
+   "was": 0.9867060561299852
+  }
+ ],
+ "ceiling": {
+  "titles": 44803,
+  "several_jobs": 0.1411959020601299,
+  "best_when_one_listed_job_counts_all": 0.9220153393440088,
+  "best_when_one_listed_job_counts_test": 0.9215410208276154,
+  "same_word_pairs": 590,
+  "same_word_pairs_sharing_a_job": 0.5016949152542373
+ },
+ "leak": {
+  "words_given": 9912,
+  "listed_titles": 37740,
+  "listed_two_word_titles": 16468,
+  "guesses": 50660,
+  "right": 1701,
+  "right_in_the_first_1000": 25,
+  "right_without_the_model": 8,
+  "share_of_list_found": 0.04507154213036566,
+  "telling_seen_from_unseen_auc": 0.6168343129991547
+ }
+}
