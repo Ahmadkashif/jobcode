@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jobcode</title>
+<style>
+:root{--ink:#1c1a19;--soft:#5d5a58;--bg:#e8ecec;--red:#c5301a;--line:#c6cdcd;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Candara,Optima,"Gill Sans","Gill Sans MT",Carlito,Lato,"Noto Sans",sans-serif}
+main{max-width:1020px;margin:0 auto;padding:34px 24px 56px}
+p,ul,ol{margin:0;padding:0}
+.name{font-weight:700;font-size:19px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 14px;max-width:13em;text-wrap:balance}
+h2{font-size:29px;line-height:1.15;margin:56px 0 8px}
+main>p{max-width:42em}
+.try{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;align-items:start;margin-top:30px}
+.badge{background:var(--red);border-radius:18px;padding:16px 0 20px;color:#fff;text-align:center;box-shadow:0 2px 0 #8d1f0f}
+.badge label{display:block;font-weight:700;font-size:25px;line-height:1.1;padding:0 14px 14px}
+.badge label span{display:block;font-size:17px;font-weight:400}
+.badge input{display:block;width:100%;border:0;border-radius:0;background:#fff;color:var(--ink);text-align:center;font:italic 700 clamp(23px,3.4vw,31px)/1.2 "Segoe Print","Bradley Hand","Comic Neue",Chalkboard,"Comic Sans MS",Candara,Lato,sans-serif;height:128px;padding:0 12px}
+.badge input:focus-visible{outline:4px solid var(--ink);outline-offset:-4px}
+#verdict{font-size:23px;font-weight:700;line-height:1.2;min-height:1.2em}
+#unknown{color:var(--soft);min-height:1.45em}
+#best{list-style:none;margin-top:8px}
+#best li{display:grid;grid-template-columns:6.4em 1fr 3em;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+#best li:first-child{font-weight:700}
+#best .c{font-variant-numeric:tabular-nums}#best .p{text-align:right;font-variant-numeric:tabular-nums}
+#best i{grid-column:2/4;height:5px;background:var(--red);border-radius:0 3px 3px 0;min-width:1px}
+.badges{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.badges li{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.hello{background:var(--red);color:#fff;text-align:center;padding:7px 10px;font-weight:700}
+.made{font:italic 700 21px/1.2 "Segoe Print","Bradley Hand","Comic Neue",Chalkboard,"Comic Sans MS",Candara,Lato,sans-serif;text-align:center;padding:20px 12px;min-height:92px;display:grid;place-items:center}
+.badges li>div{border-top:1px solid var(--line);padding:12px 16px 15px;flex:1}
+.code{font-weight:700;font-variant-numeric:tabular-nums}
+.said{font-size:15px;color:var(--soft);margin-top:7px}.said b{color:var(--ink)}
+.wrong .said b,.list .said b{color:var(--red)}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}
+td,thead th+th{text-align:right;font-variant-numeric:tabular-nums}
+thead th,.ours th,.ours td{font-weight:700}
+.fine{font-size:15px;color:var(--soft);margin-top:14px}
+@media(max-width:760px){main{padding:24px 16px 44px}.try{grid-template-columns:1fr;gap:22px}.badges{grid-template-columns:1fr;gap:14px}.made{min-height:0}h2{margin-top:44px}td,th{padding-right:8px}}
+</style>
+</head>
+<body><main>
+<p class="name">jobcode</p>
+<h1>What does that job title really mean?</h1>
+<p>Type a job title. jobcode gives the five official US occupations that fit best, and says when a person should look.</p>
+<div class="try">
+<div class="badge"><label for="t">HELLO<span>my job is</span></label><input id="t" value="Night Shift Forklift Driver" maxlength="120" autocomplete="off" spellcheck="false"></div>
+<div aria-live="polite"><p id="verdict"></p><p id="unknown"></p><ol id="best"></ol></div>
+</div>
+<h2>Nine titles, good and bad</h2>
+<p>I picked these to show both. New and joking titles are its weak side. It only knows the official list, which has no ninjas, and where an evangelist works for a church and a growth hacker works in a forest.</p>
+<ul class="badges">{{BADGES}}</ul>
+<h2>The right job is in the top five for {{TOP5}} of titles</h2>
+<p>Measured on {{TESTS}} titles from the official list that were kept aside. Real job adverts are messier, so expect less there.</p>
+<table><thead><tr><th>Method</th><th>In the top five</th><th>First</th></tr></thead><tbody>{{ROWS}}</tbody></table>
+<h2>How far to trust each answer</h2>
+<table><thead><tr><th>It says</th><th>Share of titles</th><th>Right in the top five</th><th>Right first</th></tr></thead><tbody>{{VERDICTS}}</tbody></table>
+<p class="fine">The codes are occupation codes. They are not insurance class codes. The model runs on this page: there is no language model and nothing is sent anywhere.</p>
+<p class="fine">This page includes information from the <a href="https://www.onetcenter.org/database.html">O*NET 31.1 Database</a> by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. O*NET® is a trademark of USDOL/ETA. Ahmad Kashif has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.</p>
+</main>
+<script>
+const SETUP={{SETUP}},MODEL="{{MODEL}}";
+const TABLE=[...Array(256).keys()].map(n=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
+const crc=s=>{let c=0xFFFFFFFF;for(const b of new TextEncoder().encode(s))c=TABLE[(c^b)&255]^c>>>8;return(c^0xFFFFFFFF)>>>0};
+const stem=w=>{if(w.length>3&&!w.endsWith("ss"))for(const[a,b]of[["ies","y"],["sses","ss"],["s",""]])if(w.endsWith(a))return w.slice(0,-a.length)+b;return w};
+const words=t=>(t.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/['\u2019]/g,"").match(/[a-z0-9]+/g)||[]).map(stem);
+function pieces(t){
+ const all=words(t);let main=words(t.replace(/\(.*?\)/g," "));if(!main.length)main=all;
+ const out=all.map(w=>"w"+w);for(let i=1;i<main.length;i++)out.push(`b${main[i-1]} ${main[i]}`);
+ if(main.length)out.push("e"+main.at(-1),"s"+main[0]);
+ for(const w of all){const p=`<${w}>`;for(const n of[3,4,5])for(let i=0;i+n<=p.length;i++)out.push("c"+p.slice(i,i+n))}
+ return out;
+}
+function open(bytes){
+ const S=SETUP.size,J=SETUP.jobs.length,N=32768,buf=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length);let at=N*S/2;
+ const four=new Uint8Array(buf,0,at),f=n=>{const a=new Float32Array(buf,at,n);at+=4*n;return a},scale=f(N),jobs=f(J*S),bias=f(J),seen=new Uint8Array(buf,at);
+ return{four,scale,jobs,bias,seen,S,J};
+}
+function find(m,title){
+ const known=w=>{const n=crc("w"+w)%1048576;return(m.seen[n>>3]>>(7-(n&7))&1)===1},T=SETUP.terms;
+ let t=title.replace(new RegExp(`[\\(\\[]\\s*${T}(?:\\s*[,/]\\s*${T})*\\s*[\\)\\]]`,"gi")," ").replace(new RegExp(`(?:\\s*[-,|/\\u2013]\\s*${T})+\\s*$`,"i"),"").replace(/\s+(?:i{1,3}|iv|v|[1-5])\s*$/i,"");
+ t=t.replace(/[A-Za-z]+/g,w=>known(stem(w.toLowerCase()))?w:Object.hasOwn(SETUP.long,w.toLowerCase())?SETUP.long[w.toLowerCase()]:w);
+ if(!words(t).length)t=title;
+ const parts=[...new Set(words(t))];if(!parts.length)return{verdict:"a person should look",best:[],unknown:[]};
+ const n=pieces(t).map(p=>crc(p)%32768),v=new Float64Array(m.S);
+ for(const i of n)for(let k=0;k<m.S;k++){const b=m.four[i*m.S/2+(k>>1)];v[k]+=((k&1?b>>4:b&15)-8)*m.scale[i]}
+ const s=[];for(let j=0;j<m.J;j++){let x=0;for(let k=0;k<m.S;k++)x+=m.jobs[j*m.S+k]*v[k];s.push((x/Math.sqrt(n.length)+m.bias[j])*SETUP.heat)}
+ const top=Math.max(...s),e=s.map(x=>Math.exp(x-top)),sum=e.reduce((a,b)=>a+b);
+ const best=e.map((x,j)=>[...SETUP.jobs[j],x/sum]).sort((a,b)=>b[2]-a[2]).slice(0,5),unknown=parts.filter(w=>!known(w));
+ const verdict=unknown.length===parts.length||best.reduce((a,b)=>a+b[2],0)<SETUP.look?"a person should look":best[0][2]>=SETUP.sure&&!unknown.length?"likely":"choose from the list";
+ return{verdict,best,unknown};
+}
+if(typeof module!=="undefined")module.exports={open,find};
+else(async()=>{
+ const raw=Uint8Array.from(atob(MODEL),c=>c.charCodeAt(0)),m=open(new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()));
+ const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e};
+ function show(){
+  const r=find(m,$("t").value);$("best").replaceChildren();
+  if(!r.best.length){$("verdict").textContent="Type a title";$("unknown").textContent="";return}
+  $("verdict").textContent={"likely":"The first one is likely right","choose from the list":"Choose from this list","a person should look":"A person should look. These are guesses"}[r.verdict];
+  $("unknown").textContent=r.unknown.length?"Never seen: "+r.unknown.join(", "):"";
+  for(const[c,n,p]of r.best){const li=document.createElement("li"),bar=document.createElement("i");bar.style.width=100*p+"%";li.append(el("span","c",c),el("span","",n),el("span","p",p<.005?"<1%":Math.round(100*p)+"%"),bar);$("best").append(li)}
+ }
+ $("t").addEventListener("input",show);show();
+})();
+</script>
+</body></html>
